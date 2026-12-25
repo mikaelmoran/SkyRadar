@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EspSkyRadar – install the firmware</title>
+<meta name="description" content="A live radar of the aircraft around you, for the Waveshare ESP32-S3-Touch-LCD-1.28. Install it straight from your browser.">
+<meta property="og:title" content="EspSkyRadar">
+<meta property="og:description" content="A live radar of the aircraft around you on a round screen. Install it straight from your browser.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230d9488'/%3E%3Ccircle cx='32' cy='32' r='19' fill='none' stroke='white' stroke-width='4'/%3E%3Cpath d='M32 32 45 19' stroke='white' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+<script type="module" src="https://unpkg.com/esp-web-tools@10.5.2/dist/web/install-button.js?module"></script>
+<style>
+:root{--bg:#f6f8fb;--surface:#fff;--text:#0f172a;--muted:#526175;--border:#e2e8f0;--accent:#0f766e;--accent-soft:#ccfbf1;--grad:linear-gradient(135deg,#0f766e,#0369a1);--shadow:0 1px 2px rgba(15,23,42,.06),0 8px 24px rgba(15,23,42,.06);--glass:0 20px 50px rgba(7,25,35,.3)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;font:16px/1.6 ui-sans-serif,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--text);background:var(--bg)}
+a{color:var(--accent)}
+img{display:block;width:100%;height:auto}
+code,kbd{font:600 .9em ui-monospace,SFMono-Regular,Menlo,monospace;background:#eef2f7;border-radius:6px;padding:1px 6px;overflow-wrap:anywhere}
+:focus-visible{outline:3px solid #0ea5e9;outline-offset:3px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+nav{position:sticky;top:0;z-index:10;background:rgba(246,248,251,.94);border-bottom:1px solid var(--border)}
+nav .wrap{display:flex;align-items:center;gap:20px;height:60px;font-weight:650;font-size:15px}
+nav a{color:var(--muted);text-decoration:none}
+nav a:hover{color:var(--text)}
+nav .brand{margin-right:auto;font-size:17px;font-weight:750;color:var(--text)}
+@media(max-width:640px){nav a:not(.brand,.all){display:none}}
+.hero{padding:64px 0;background:radial-gradient(1000px 500px at 85% 0,rgba(14,165,233,.14),transparent)}
+.hero .wrap{display:grid;grid-template-columns:1.15fr 1fr;gap:56px;align-items:center}
+h1{font-size:clamp(36px,5vw,56px);line-height:1.06;letter-spacing:-.02em;margin:0 0 16px;text-wrap:balance}
+.lead{font-size:18.5px;color:var(--muted);max-width:540px;margin:0 0 26px}
+.btn,button[slot=activate]{display:inline-block;font:inherit;font-weight:700;padding:14px 24px;border-radius:12px;border:0;background:var(--grad);color:#fff;text-decoration:none;cursor:pointer}
+.btn:hover,button[slot=activate]:hover{filter:brightness(1.12)}
+.glass{border-radius:50%;border:10px solid #101c24;box-shadow:var(--glass)}
+.hero .glass{max-width:420px;margin:auto}
+section{padding:60px 0}
+section.alt{background:var(--surface);border-block:1px solid var(--border)}
+h2{font-size:clamp(26px,3.2vw,36px);line-height:1.2;letter-spacing:-.015em;margin:0 0 10px}
+h3{font-size:18px;margin:0 0 6px}
+.sub{color:var(--muted);margin:0 0 32px;max-width:680px;font-size:17px}
+.two{display:grid;grid-template-columns:1.1fr .9fr;gap:26px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:18px;box-shadow:var(--shadow);padding:26px}
+.card ol,.card ul,.steps{margin:0;padding-left:1.3em}
+.card li+li{margin-top:10px}
+#version{color:var(--muted);font-weight:500;font-size:15px}
+esp-web-install-button{display:block;margin:16px 0 20px}
+.notice{display:block;padding:14px 16px;border-radius:12px;background:#fff7ed;border:1px solid #fed7aa;color:#9a3412}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:36px}
+.steps li::marker{font-weight:800;color:var(--accent)}
+.steps p,.bowls p{margin:0;color:var(--muted);font-size:15px}
+.bowls{display:grid;grid-template-columns:repeat(3,1fr);gap:32px 26px;text-align:center}
+.bowls .glass{border-width:7px;margin-bottom:14px}
+.web{display:grid;grid-template-columns:1fr 1.1fr;gap:48px;align-items:center}
+.web img{border-radius:16px;box-shadow:var(--glass)}
+details{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:14px 18px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:700}
+details p{color:var(--muted);margin:10px 0 2px}
+footer{padding:32px 0 44px;color:var(--muted);font-size:14px;border-top:1px solid var(--border)}
+@media(max-width:860px){.hero .wrap,.two,.web,.steps{grid-template-columns:1fr}.hero{padding:44px 0}.steps{gap:22px}.bowls{grid-template-columns:1fr 1fr}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+<a class="brand" href="#">EspSkyRadar</a>
+<a class="all" href="/">All projects</a><a href="#install">Install</a><a href="#start">Getting started</a><a href="#features">Features</a><a href="#help">Help</a>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+<div>
+<h1>The aircraft above you, on a round radar</h1>
+<p class="lead">A sweeping radar on your desk that shows the real aircraft around your home, live. Tap one to see the airline, type, altitude and how far away it is. It runs on a small Waveshare board, and you install it from this page.</p>
+<a class="btn" href="#install">Go to install</a>
+</div>
+<img class="glass" src="img/radar.png" width="480" height="480" alt="The radar near Stockholm Arlanda with seven real aircraft">
+</div></header>
+
+<section id="install" class="alt"><div class="wrap">
+<h2>Install</h2>
+<p class="sub">You need a <b>Waveshare ESP32-S3-Touch-LCD-1.28</b> (16 MB flash), a USB cable and a computer with Chrome or Edge. Other boards and screens are wired differently and will not work.</p>
+<div class="two">
+<div class="card">
+<h3>EspSkyRadar <span id="version"></span></h3>
+<esp-web-install-button manifest="manifest.json">
+<button slot="activate">Install EspSkyRadar</button>
+<span slot="unsupported" class="notice"><b>This browser cannot install over USB.</b> Open this page in Chrome or Edge on a computer.</span>
+<span slot="not-allowed" class="notice"><b>This page must be opened over https</b> to install.</span>
+</esp-web-install-button>
+<ol>
+<li>Connect the board with a USB data cable. Some cables can only charge.</li>
+<li>Press the button and choose the port. It is often called something like <code>USB Single Serial</code> or <code>CH343</code>.</li>
+<li>First time: tick <b>Erase device</b>. When you update: leave it unticked to keep your Wi-Fi and settings.</li>
+</ol>
+<p style="margin:16px 0 0;color:var(--muted);font-size:15px">Running EspFishBowl on the board today? Leave <b>Erase device</b> unticked, and the radar takes over its Wi-Fi and place.</p>
+</div>
+<div class="card">
+<h3>Board not found?</h3>
+<ul>
+<li>Try another cable or USB port, preferably without a hub.</li>
+<li>Close other programs that use the port, such as Arduino IDE or PlatformIO.</li>
+<li>Hold <kbd>BOOT</kbd>, briefly press <kbd>RESET</kbd>, release <kbd>BOOT</kbd> and try again.</li>
+<li>No port at all on Windows or Mac? Install the <a href="https://www.wch-ic.com/products/CH343.html" rel="noopener">CH343 driver</a>.</li>
+</ul>
+</div>
+</div>
+</div></section>
+
+<section id="start"><div class="wrap">
+<h2>Getting started</h2>
+<p class="sub">The radar needs Wi-Fi and your location. Only a rounded position, about a kilometre, leaves the radar.</p>
+<ol class="steps">
+<li><h3>Scan the QR code</h3><p>The radar shows a QR code when it starts without a saved network. Scan it with your phone to join the radar's own network.</p></li>
+<li><h3>Choose your Wi-Fi</h3><p>The settings page opens by itself. If not, go to <code>192.168.4.1</code>. Pick your 2.4 GHz home network and enter the password.</p></li>
+<li><h3>Tell it where you are</h3><p>Open <code>http://skyradar.local</code> on the same network and search for your town. The aircraft appear within seconds.</p></li>
+</ol>
+</div></section>
+
+<section id="features" class="alt"><div class="wrap">
+<h2>What it does</h2>
+<p class="sub">Tap the centre to change the range, from 6 to 120 km. Tap an aircraft to see what it is. Anything within 3 km raises an <b>Overhead</b> sign.</p>
+<div class="bowls">
+<div><img class="glass" src="img/radar.png" width="480" height="480" loading="lazy" alt="Seven aircraft on the radar, coloured by altitude"><h3>Live traffic</h3><p>Colour shows altitude. Each aircraft glows as the beam passes and flies on smoothly between updates.</p></div>
+<div><img class="glass" src="img/card.png" width="480" height="480" loading="lazy" alt="Details of a Scandinavian Airlines A320neo"><h3>Tap for details</h3><p>Airline, type, registration, altitude, speed and distance. An arrow on the rim points at it.</p></div>
+<div><img class="glass" src="img/aviation-units.png" width="480" height="480" loading="lazy" alt="The radar turned with east at the top, in feet and nautical miles"><h3>Your way up</h3><p>Turn the picture to match your room, and choose metres or feet, knots and nautical miles.</p></div>
+</div>
+<p class="sub" style="margin:40px 0 0">The radar also has its own web page on your home network: the same radar, a list of every aircraft by distance, and the settings. Choose an aircraft there and the radar shows it too. No app or account needed.</p>
+</div></section>
+
+<section id="help"><div class="wrap">
+<h2>Help</h2>
+<details><summary>How do I update?</summary><p>Connect the board and install again from this page, but leave <b>Erase device</b> unticked. Your Wi-Fi and settings are kept.</p></details>
+<details><summary>How do I change Wi-Fi?</summary><p>Hold the BOOT button for three seconds. The QR code appears again.</p></details>
+<details><summary>skyradar.local does not open</summary><p>Check that your phone or computer is on the same network, and type <code>http://</code> in front. Not all devices support these names. Press BOOT briefly to see the radar's address.</p></details>
+<details><summary>Some aircraft are missing</summary><p>The radar shows the aircraft that the volunteer receivers of adsb.fi can hear. Small aircraft without a transponder, and some military aircraft, are not seen. Coverage is best near cities.</p></details>
+<details><summary>Where is the flight going?</summary><p>Not shown yet: no free route service gave reliable answers when this version was made.</p></details>
+</div></section>
+
+<footer><div class="wrap">© 2026 Mikael Morán. Aircraft data from <a href="https://adsb.fi">adsb.fi</a>, for personal, non-commercial use.</div></footer>
+<script>
+fetch("manifest.json").then(r=>r.json()).then(m=>{document.getElementById("version").textContent="version "+m.version}).catch(()=>{});
+</script>
+</body>
+</html>
